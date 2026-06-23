@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Asistente Técnico RAG</title>
+  <link rel="stylesheet" href="/static/styles.css">
+</head>
+<body>
+  <main class="app-shell">
+    <header class="topbar">
+      <div>
+        <p class="eyebrow">Sistema RAG documental</p>
+        <h1>Asistente Técnico</h1>
+      </div>
+      <span class="status-badge" id="status-badge">Comprobando</span>
+    </header>
+
+    <section class="toolbar" aria-label="Controles de consulta">
+      <label>
+        PDF
+        <select id="sel-pdf">
+          <option value="">Todos</option>
+        </select>
+      </label>
+
+      <label>
+        Top K
+        <input type="number" id="inp-topk" value="15" min="1" max="100">
+      </label>
+
+      <label class="checkbox-label">
+        <input type="checkbox" id="chk-debug">
+        Debug
+      </label>
+
+      <button type="button" class="secondary-button" id="btn-clear">Limpiar</button>
+    </section>
+
+    <section class="chat-window" id="chat" aria-live="polite"></section>
+
+    <form class="composer" id="composer">
+      <textarea id="question" rows="1" placeholder="Escribe tu pregunta tecnica"></textarea>
+      <button type="submit" id="btn-send">Enviar</button>
+    </form>
+  </main>
+
+  <script src="/static/app.js"></script>
+</body>
+</html>

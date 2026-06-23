@@ -1,0 +1,45 @@
+[build-system]
+requires = ["setuptools>=68", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "asistente-tecnico-rag"
+version = "0.1.0"
+description = "Sistema RAG con API FastAPI e interfaz web para consultas sobre documentacion privada."
+readme = "README.md"
+requires-python = ">=3.11"
+authors = [{ name = "alvarogg05" }]
+dependencies = [
+  "fastapi>=0.111.0",
+  "uvicorn[standard]>=0.30.0",
+  "chromadb>=0.5.0",
+  "google-genai>=1.0.0",
+  "openai>=1.40.0",
+  "pdfplumber>=0.11.0",
+  "python-dotenv>=1.0.1",
+  "pydantic>=2.7.0",
+  "tiktoken>=0.7.0",
+  "langchain-text-splitters>=0.3.0",
+]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0.0"]
+
+[project.scripts]
+asistente-api = "asistente_tecnico.api:main"
+asistente-extract = "asistente_tecnico.indexing.extract_text:main"
+asistente-chunk = "asistente_tecnico.indexing.chunk_text:main"
+asistente-index = "asistente_tecnico.indexing.build_index:main"
+asistente-search = "asistente_tecnico.indexing.search_text:main"
+asistente-query = "asistente_tecnico.cli.query:main"
+asistente-ask = "asistente_tecnico.cli.ask:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
+
+[tool.setuptools.package-data]
+asistente_tecnico = ["web/*.html", "web/*.js", "web/*.css"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]

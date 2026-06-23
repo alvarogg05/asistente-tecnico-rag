@@ -1,0 +1,26 @@
+# Entornos y cache de Python
+.venv/
+venv/
+__pycache__/
+*.py[cod]
+*$py.class
+.pytest_cache/
+.ruff_cache/
+
+# Configuracion local y secretos
+.env
+.env.*
+!.env.example
+
+# Datos privados y artefactos generados
+pdfs/*
+!pdfs/.gitkeep
+out/*
+!out/.gitkeep
+vector_store/
+
+# Sistema operativo y editores
+.DS_Store
+Thumbs.db
+.idea/
+.vscode/
